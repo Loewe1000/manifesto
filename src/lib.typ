@@ -295,12 +295,13 @@
 /// - code (content): raw content (e.g. code) to display below the schema
 /// - leftnote (content): raw content (e.g. source text) to display left under the schema
 /// - rightnote (content): raw content (e.g. source text) to display right under the schema
+/// - width (auto | length): maximum width of the rendered frame, defaults to `auto`
 /// -> content
-#let schema(drawing, code: none, lang: "typst", leftnote: none, rightnote: none) = html.div(
+#let schema(drawing, code: none, lang: "typst", leftnote: none, rightnote: none, width: auto) = html.div(
     class: "mb-7 rounded-md text-base border mb-4 flex-col flex *:m-0 *:block *:w-full *:even:rounded-t-none",
     {
         html.div(class: "bg-white rounded-md overflow-x-auto print:p-4 p-7 *:mr-7" + if code != none or leftnote != none or rightnote != none { " rounded-b-none" } else { "" })[
-            #html.frame(drawing)
+            #html.frame(block(width: width, drawing))
         ]
         if leftnote != none {
             html.div(class: "schema-notes flex! justify-between flex-row items-center px-4 pb-3 rounded-md bg-white dark:text-black [&_a]:text-black!", {
