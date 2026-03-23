@@ -156,7 +156,11 @@
                             }
                             html.nav(class: "flex flex-col gap-2 [&_p]:m-0!", for (i, section) in sections.enumerate() {
                                 if section.children.len() == 0 {
-                                    html.div(link(section.heading.location(), section.heading.body))
+                                    // Without an explicit `class` attribute, Typst's HTML export merges
+                                    // consecutive inline content (links) into a single <p> element,
+                                    // causing adjacent leaf headings to appear concatenated in the nav.
+                                    // Adding `class` forces emission of a proper block-level <div>.
+                                    html.div(class: "[&_a]:block", link(section.heading.location(), section.heading.body))
                                 } else {
                                     html.details(name: "outline-accordion", class: "group [&_a]:block", {
                                         html.elem(
